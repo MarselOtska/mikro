@@ -1,0 +1,18 @@
+name: Showcase
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          node --check Site/motion.js
+          for n in 0 1 2; do
+            test -s Site/art/$n.jpg
+            test -s Site/art/$n.mp4
+          done
+          test -s Brand/mark.svg && test -s Brand/monogram.svg

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mikro — Video compression by Marsel Otska</title>
+<link rel="icon" href="../Brand/mark.svg"><link rel="stylesheet" href="style.css"><script defer src="motion.js"></script></head>
+<body id="top">
+<header><a class="brand" href="#top"><img src="../Brand/mark.svg" alt="">Mikro</a>
+<nav><a href="#process">How it works</a><a href="#limits">Size guide</a><a href="#privacy">Privacy</a></nav>
+<a class="signature" href="#creator">By Marsel Otska <span>↘</span></a></header>
+<main>
+<section class="hero">
+<div class="intro"><div class="eyebrow"><i></i> Video compressor for iPhone</div>
+<h1>Smaller files.<br><em>Same story.</em></h1>
+<p>Make a video small enough to send. Pick a limit and Mikro checks the finished copy, right on your iPhone.</p>
+<div class="actions"><a class="cta" href="#limits">Try the size guide <span>↗</span></a><a href="#process">How it works <span>↓</span></a></div>
+</div>
+<div class="gallery" aria-label="Original motion studies">
+<div class="stage"><div class="stack">
+<div class="pane back"></div><div class="pane middle"></div>
+<div class="pane front">
+<video playsinline muted loop preload="none" poster="art/0.jpg" src="art/0.mp4" aria-label="Amber lake motion study"></video>
+<div class="shade"></div>
+<button class="play glass" aria-label="Play scene"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M7 6Q7 2 11 4L26 13Q29 15 26 17L11 26Q7 28 7 24Z"/></svg></button>
+<div class="filmbar"><span id="scene">Amber lake</span><span id="time">00:00 / 00:08</span><input aria-label="Seek scene" type="range" min="0" max="8" value="0" step=".01"></div>
+</div></div></div>
+<div class="selector"><div class="thumbs"><button aria-label="Amber lake" aria-pressed="true"><img src="art/0.jpg" alt=""></button><button aria-label="Blue hour" aria-pressed="false"><img src="art/1.jpg" alt=""></button><button aria-label="Sea glass" aria-pressed="false"><img src="art/2.jpg" alt=""></button></div><div class="controls"><button aria-label="Previous scene">←</button><button aria-label="Next scene">→</button></div></div>
+</div></section>
+<div class="measured"><div><small>Original</small><b>90.42 MB</b></div><span>⟶</span><div><small>Selected limit</small><b>25 MB</b></div><span>⟶</span><div><small>Verified copy</small><b class="accent">22.28 MB</b></div><p>Measured on a Mac with Mikro’s encoder using a synthetic 20-second movie with audio.</p></div>
+<section id="process"><div class="sticky"><div class="eyebrow"><i></i> How it works</div><h2>One clip.<br><em>Three steps.</em></h2>
+<div class="mini"><img src="art/0.jpg" alt=""><span class="glass" id="stepLabel">Original · 90.42 MB</span></div></div>
+<div class="steps"><article><small>01 / Import</small><h3>Choose a video.</h3><p>Pick one movie from Photos or Files. Your original stays in place. If it’s in iCloud, your iPhone may download it first.</p></article>
+<article><small>02 / Compress</small><h3>Set your limit.</h3><p>Choose 10, 25 or 100 MB. Keep Mikro open while it creates a separate MP4. If the original already fits, you can share it directly.</p></article>
+<article><small>03 / Verify</small><h3>Check the copy.</h3><p>Mikro measures the finished file. Compare both versions at the same moment, then share or save a copy.</p></article></div></section>
+<section id="limits"><div><div class="eyebrow"><i></i> Size guide</div><h2>What will<br><em>fit?</em></h2><p>Explore the starting bitrate for a video with audio. Longer clips leave fewer bits for each second.</p></div>
+<div class="calculator"><div class="row"><label for="duration">Duration</label><output id="seconds">60 s</output></div><input id="duration" type="range" min="5" max="480" step="5" value="60">
+<div class="choices"><button aria-pressed="false">10 MB</button><button aria-pressed="true">25 MB</button><button aria-pressed="false">100 MB</button></div>
+<small>Estimated video bitrate</small><output id="rate" aria-live="polite">3.04 Mbps</output><p id="edge">Up to 1280 px on the long edge.</p></div></section>
+<section id="privacy"><h2>Private <em>by design.</em></h2><div><details open><summary>Where does my video go?</summary><p>Encoding happens on your iPhone. Mikro has no login, tracking SDK or cloud encoder. You choose the destination when you share.</p></details><details><summary>Will it always fit?</summary><p>Output size varies. Mikro can retry once. If the file still exceeds your limit, choose a larger limit or shorten the video.</p></details><details><summary>Can I download Mikro?</summary><p>Mikro is in development. The scenes above are original motion studies. The measured export used a separate synthetic test file.</p></details></div></section>
+</main><footer id="creator"><img src="../Brand/monogram.svg" alt="MO"><div>Mikro by Marsel Otska<br><small>Development preview</small></div><a href="#top">Back to top ↑</a></footer>
+</body></html>
