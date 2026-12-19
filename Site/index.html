@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mikro — Video compression by Marsel Otska</title>
-<link rel="icon" href="art/mark.svg"><link rel="stylesheet" href="style.css"><script defer src="motion.js"></script></head>
+<link rel="icon" href="art/mark.svg"><link rel="stylesheet" href="style.css"><script defer src="motion.js?v=2"></script></head>
 <body id="top">
 <header><a class="brand" href="#top"><img src="art/mark.svg" alt="">Mikro</a>
 <nav><a href="#process">How it works</a><a href="#limits">Size guide</a><a href="#privacy">Privacy</a></nav>
@@ -17,7 +17,7 @@
 <div class="stage"><div class="stack">
 <div class="pane back"></div><div class="pane middle"></div>
 <div class="pane front">
-<video playsinline muted loop preload="none" poster="art/0.jpg" src="art/0.mp4" aria-label="Amber lake motion study"></video>
+<video playsinline muted loop preload="none" poster="art/0.jpg" aria-label="Amber lake motion study"><source src="art/0.mp4" type="video/mp4"><source src="art/0.webm" type="video/webm"></video>
 <div class="shade"></div>
 <button class="play glass" aria-label="Play scene"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M7 6Q7 2 11 4L26 13Q29 15 26 17L11 26Q7 28 7 24Z"/></svg></button>
 <div class="filmbar"><span id="scene">Amber lake</span><span id="time">00:00 / 00:08</span><input aria-label="Seek scene" type="range" min="0" max="8" value="0" step=".01"></div>

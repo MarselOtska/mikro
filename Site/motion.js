@@ -4,7 +4,7 @@ const all = selector => [...document.querySelectorAll(selector)];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const player = one('video'), play = one('.play'), seek = one('.filmbar input');
 const stage = one('.stage'), stack = one('.stack'), thumbs = all('.thumbs button');
-let current = 0, touchStart;
+let current = 0, touchStart, swiped = false, revision = 0;
 function stamp(seconds) {
   return '00:' + String(Math.floor(seconds)).padStart(2,'0');
 }
@@ -18,18 +18,35 @@ function playing() {
   one('.play path').setAttribute('d',player.paused ? 'M7 6Q7 2 11 4L26 13Q29 15 26 17L11 26Q7 28 7 24Z' : 'M6 5H12V25H6ZM18 5H24V25H18Z');
 }
 function start() {
+  const request = ++revision;
+  player.muted = true;
+  one('#scene').textContent = thumbs[current].getAttribute('aria-label');
   player.play().catch(error => {
-    if (error.name !== 'AbortError') one('#scene').textContent = 'Playback unavailable';
+    if (request !== revision || error.name === 'AbortError') return;
+    if (error.name === 'NotAllowedError') {
+      one('#scene').textContent = 'Tap to play';
+    } else {
+      one('#scene').textContent = 'Unable to load scene · Retry';
+      player.load();
+    }
+    playing();
   });
 }
+function toggle() {
+  if (player.paused) start();
+  else { revision++; player.pause(); }
+}
 function select(index) {
-  const resume = !player.paused;
+  revision++;
   current = (index + thumbs.length) % thumbs.length;
   const name = thumbs[current].getAttribute('aria-label');
   thumbs.forEach((b,i) => b.setAttribute('aria-pressed',i===current));
   player.pause();
   player.poster = 'art/' + current + '.jpg';
-  player.src = 'art/' + current + '.mp4';
+  for (const source of player.querySelectorAll('source')) {
+    source.src = 'art/' + current + (source.type === 'video/mp4' ? '.mp4' : '.webm');
+  }
+  player.load();
   player.setAttribute('aria-label',name + ' motion study');
   stack.style.setProperty('--art','url(' + player.poster + ')');
   one('#scene').textContent = name;
@@ -37,20 +54,24 @@ function select(index) {
   if (!reduced.matches) one('.front').animate([
     {transform:'rotateY(-12deg) translateX(4%)',opacity:.55},{transform:'none',opacity:1}
   ],{duration:540,easing:'cubic-bezier(.2,.8,.2,1)'});
-  if (resume) start();
+  start();
 }
-play.onclick = () => player.paused ? start() : player.pause();
+one('.front').onclick = event => {
+  if (event.target.closest('input') || (swiped && event.detail > 0)) return;
+  toggle();
+};
 player.onpause = player.onplay = playing;
 player.ontimeupdate = progress;
 seek.oninput = () => {player.currentTime = Number(seek.value);progress()};
 thumbs.forEach((b,i)=>b.onclick=()=>select(i));
 all('.controls button').forEach((b,i)=>b.onclick=()=>select(current + (i ? 1 : -1)));
 stage.onpointerdown = e => {
+  swiped = false;
   touchStart = e.pointerType === 'touch' && !e.target.closest('button,input') ? e.clientX : undefined;
 };
 stage.onpointerup = e => {
   const dx = e.clientX - touchStart;
-  if (Math.abs(dx) > 42) select(current + (dx < 0 ? 1 : -1));
+  if (Math.abs(dx) > 42) { swiped = true; select(current + (dx < 0 ? 1 : -1)); }
   touchStart = undefined;
 };
 stage.onpointermove = e => {
@@ -60,9 +81,9 @@ stage.onpointermove = e => {
   stack.style.setProperty('--rx', (.5-(e.clientY-rect.top)/rect.height)*10+'deg');
 };
 stage.onpointerleave = () => {stack.style.removeProperty('--rx');stack.style.removeProperty('--ry')};
-new IntersectionObserver(entries => {
-  if(!entries[0].isIntersecting) player.pause();
-}).observe(stage);
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) { revision++; player.pause(); }
+});
 const labels=['Original · 90.42 MB','Limit · 25 MB','Verified · 22.28 MB'];
 const articles=all('article');
 let previous=-1, pending=false;
