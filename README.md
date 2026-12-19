@@ -29,7 +29,7 @@ The three stills are original procedural landscapes. A quiet stack of frames tur
 
 ## Run the showcase
 
-Clone this repository and open [Site/index.html](Site/index.html) in a browser. Keep the Brand and Site directories together. Play a scene, swipe through the three loops and vary the duration in the size guide. No build, account or external web service is required. The illustrated loops are separate from the benchmark.
+Clone this repository and open [Site/index.html](Site/index.html) in a browser. The Site directory is self-contained. Play a scene, swipe through the three loops and vary the duration in the size guide. No build, account or external web service is required. The illustrated loops are separate from the benchmark.
 
 The app is in development. These images are Mac SwiftUI renders at phone widths. iPhone playback, sharing and device profiling remain release gates. The Swift engine is open under MIT. This repository contains the showcase and original artwork only. No App Store build is available.
 

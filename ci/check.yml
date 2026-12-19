@@ -15,4 +15,6 @@ jobs:
             test -s Site/art/$n.jpg
             test -s Site/art/$n.mp4
           done
-          test -s Brand/mark.svg && test -s Brand/monogram.svg
+          test -s Site/art/mark.svg
+          grep -q 'class="monogram"' Site/index.html
+          ! grep -q '../Brand/' Site/index.html
